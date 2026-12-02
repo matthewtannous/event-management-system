@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package event.v1;
+
+option java_multiple_files = true;
+option java_package = "com.mat.application.grpc.v1";
+option java_outer_classname = "EventProto";
+
+service EventService {
+  // Get all events (takes an empty message)
+  rpc GetEvents (EventsRequest) returns (stream EventResponse);
+
+  // Get one event
+  rpc GetEvent (GetEventRequest) returns (EventResponse);
+}
+
+message EventsRequest {}
+
+message GetEventRequest {
+  int64 event_id = 1;
+}
+
+message SetEventRequest {
+  string name = 1;
+  string description = 2;
+  LocalDateTime fromTime = 3;
+  LocalDateTime toTime = 4;
+  double ticketPrice = 5;
+  string location = 6;
+  int64 capacity = 7;
+  optional int64 registered = 8;
+}
+
+message EventResponse {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  LocalDateTime fromTime = 4;
+  LocalDateTime toTime = 5;
+  double ticketPrice = 6;
+  string location = 7;
+  int64 capacity = 8;
+  int64 registered = 9;
+}
+
+message LocalDateTime {
+  int32 year = 1;
+
+  // Must be from 1 to 12
+  int32 month = 2;
+
+  // Day of month. Must be from 1 to 31 and valid for the year and month
+  int32 day = 3;
+
+  // Hours of day in 24 hour format. Should be from 0 to 23
+  int32 hours = 4;
+
+  // Must be from 0 to 59
+  int32 minutes = 5;
+
+  // Must be from 0 to 59,
+  int32 seconds = 6;
+}
