@@ -1,3 +1,4 @@
+# !!! WORK IN PROGRESS !!!
 # Event Manager
 An event management system written in Java using Spring for the backend and JavaFX for the frontend.
 
