@@ -1,7 +1,14 @@
 package com.mat.frontend.api;
 
+import com.mat.application.grpc.v1.*;
+import com.mat.frontend.api.dto.EventResponse;
 import io.grpc.ManagedChannel;
+import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
 import io.grpc.netty.NettyChannelBuilder;
+
+import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 
 public final class GrpcClient {
@@ -17,6 +24,52 @@ public final class GrpcClient {
     private GrpcClient() {
     }
 
-    /* UNARY CALLS */
+    /* Events */
+    /* Unary calls */
+    public static List<EventResponse> getEvents() {
+        return call(() -> EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getEvents(EventsRequest.getDefaultInstance())
+                .getEventsList()
+                .stream()
+                .map(GrpcMapper::toEventResponse).toList());
+    }
+
+    public static EventResponse getEvent(Long id) {
+        Event e = call(() -> EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getEvent(GetEventRequest.newBuilder().setEventId(id).build()));
+
+        return GrpcMapper.toEventResponse(e);
+    }
+
+    /* Helpers */
+    private interface GrpcCall<T> {
+        T run();
+    }
+
+    private static <T> T call(GrpcCall<T> grpcCall) {
+        try {
+            return grpcCall.run();
+        } catch (StatusRuntimeException e) {
+            throw toApiException(e);
+        }
+    }
+
+    // Map gRPC status codes onto the HTTP-style codes the rest of the app already understands.
+    private static ApiException toApiException(Throwable t) {
+        Status status = Status.fromThrowable(t);
+        String description = status.getDescription() != null ? status.getDescription() : status.getCode().name();
+        return switch (status.getCode()) {
+            case UNAVAILABLE -> new ApiException(0, "Could not connect to gRPC server at " + HOST + ":" + PORT);
+            case DEADLINE_EXCEEDED -> new ApiException(0, "gRPC server did not answer in time");
+            case NOT_FOUND -> new ApiException(404, description);
+            case INVALID_ARGUMENT -> new ApiException(400, description);
+            case ALREADY_EXISTS, FAILED_PRECONDITION -> new ApiException(409, description);
+            case UNAUTHENTICATED -> new ApiException(401, description);
+            case PERMISSION_DENIED -> new ApiException(403, description);
+            default -> new ApiException(500, "gRPC error: " + description);
+        };
+    }
 
 }
