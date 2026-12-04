@@ -27,8 +27,8 @@ message SetEventRequest {
   DateTime toTime = 4;
   double ticketPrice = 5;
   string location = 6;
-  int64 capacity = 7;
-  optional int64 registered = 8;
+  int32 capacity = 7;
+  optional int32 registered = 8;
 }
 
 message Event {
@@ -39,8 +39,8 @@ message Event {
   DateTime toTime = 5;
   double ticketPrice = 6;
   string location = 7;
-  int64 capacity = 8;
-  optional int64 registered = 9;
+  int32 capacity = 8;
+  optional int32 registered = 9;
 }
 
 message EventList {
