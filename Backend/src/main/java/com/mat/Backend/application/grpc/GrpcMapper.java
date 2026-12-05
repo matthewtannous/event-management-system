@@ -1,10 +1,11 @@
 package com.mat.Backend.application.grpc;
 
+import com.mat.Backend.application.announcement.AnnouncementRequest;
+import com.mat.Backend.application.announcement.AnnouncementResponse;
+import com.mat.Backend.application.announcement.AnnouncementResponseDetailed;
 import com.mat.Backend.application.event.EventRequest;
 import com.mat.Backend.application.event.EventResponse;
-import com.mat.application.grpc.v1.DateTime;
-import com.mat.application.grpc.v1.Event;
-import com.mat.application.grpc.v1.SetEventRequest;
+import com.mat.application.grpc.v1.*;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -14,6 +15,8 @@ import java.time.LocalDateTime;
  */
 @Component
 public class GrpcMapper {
+
+    /* Event */
 
     /**
      * Converts EventResponse to protobuf Event
@@ -35,7 +38,7 @@ public class GrpcMapper {
                 .build();
     }
 
-    public static EventRequest toProto(SetEventRequest event) {
+    public static EventRequest toEventRequest(SetEventRequest event) {
         return new EventRequest(
                 event.getName(),
                 event.getDescription(),
@@ -48,6 +51,7 @@ public class GrpcMapper {
         );
     }
 
+    /* LocalDateTime */
     public static DateTime toProto(LocalDateTime localDateTime) {
         return DateTime.newBuilder()
                 .setYear(localDateTime.getYear())
@@ -68,5 +72,39 @@ public class GrpcMapper {
                 dateTime.getMinute(),
                 dateTime.hasSeconds() ? dateTime.getSeconds() : 0
         );
+    }
+
+    /* Announcement */
+    public static Announcement toProto(AnnouncementResponse announcement) {
+        return Announcement.newBuilder()
+                .setId(announcement.id())
+                .setMessage(announcement.message())
+                .setIsPublic(announcement.isPublic())
+                .setUserId(announcement.userId())
+                .setEventId(announcement.eventId())
+                .setCreatedAt(toProto(announcement.createdAt()))
+                .build();
+    }
+
+    public static AnnouncementRequest toAnnouncementRequest(SetAnnouncementRequest request) {
+        return new AnnouncementRequest(
+                request.getMessage(),
+                request.getIsPublic(),
+                request.getUserId(),
+                request.getEventId()
+        );
+    }
+
+
+    public static AnnouncementDetailed toProto(AnnouncementResponseDetailed announcement) {
+        return AnnouncementDetailed.newBuilder()
+                .setId(announcement.id())
+                .setMessage(announcement.message())
+                .setIsPublic(announcement.isPublic())
+                .setUserId(announcement.userId())
+                .setEventId(announcement.eventId())
+                .setCreatedAt(toProto(announcement.createdAt()))
+                .setUsername(announcement.username())
+                .build();
     }
 }

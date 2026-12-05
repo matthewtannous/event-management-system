@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package announcement.v1;
+
+import "common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.mat.application.grpc.v1";
+option java_outer_classname = "AnnouncementProto";
+
+service AnnouncementService {
+  // Get all announcements (takes an empty message)
+  rpc GetAnnouncements (Null) returns (AnnouncementList);
+
+  // Get one announcement
+  rpc GetAnnouncement (GetAnnouncementRequest) returns (Announcement);
+
+  // Create an announcement
+  rpc CreateAnnouncement (SetAnnouncementRequest) returns (Announcement);
+
+  // Update an announcement
+  rpc UpdateAnnouncement (UpdateAnnouncementRequest) returns (Announcement);
+
+  // Delete an announcement
+  rpc DeleteAnnouncement (DeleteAnnouncementRequest) returns (Null);
+
+  // Get all announcements for an event (USE STREAM VERSION INSTEAD)
+  rpc GetAnnouncementsByEvent (GetAnnouncementsByEventRequest) returns (AnnouncementDetailedList);
+}
+
+message Announcement {
+  int64 id = 1;
+  string message = 2;
+  bool is_public = 3;
+  int64 user_id = 4;
+  int64 event_id = 5;
+  DateTime created_at = 6;
+}
+
+message AnnouncementList {
+  repeated Announcement announcements = 1;
+}
+
+message GetAnnouncementRequest {
+  int64 announcement_id = 1;
+}
+
+message SetAnnouncementRequest {
+  string message = 1;
+  bool is_public = 2;
+  int64 user_id = 3;
+  int64 event_id = 4;
+}
+
+message UpdateAnnouncementRequest {
+  int64 announcement_id = 1;
+  SetAnnouncementRequest request = 2;
+}
+
+message DeleteAnnouncementRequest {
+  int64 announcement_id = 1;
+}
+
+message GetAnnouncementsByEventRequest {
+  int64 event_id = 1;
+  bool is_public = 2;
+}
+
+message AnnouncementDetailed {
+  int64 id = 1;
+  string message = 2;
+  bool is_public = 3;
+  int64 user_id = 4;
+  int64 event_id = 5;
+  DateTime created_at = 6;
+  string username = 7;
+}
+
+message AnnouncementDetailedList {
+  repeated AnnouncementDetailed announcements = 1;
+}

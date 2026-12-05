@@ -35,7 +35,7 @@ public class EventGrpcService extends EventServiceGrpc.EventServiceImplBase {
 
     @Override
     public void createEvent(SetEventRequest request, StreamObserver<Event> responseObserver) {
-        responseObserver.onNext(GrpcMapper.toProto(eventService.create(GrpcMapper.toProto(request))));
+        responseObserver.onNext(GrpcMapper.toProto(eventService.create(GrpcMapper.toEventRequest(request))));
         responseObserver.onCompleted();
     }
 
@@ -49,7 +49,8 @@ public class EventGrpcService extends EventServiceGrpc.EventServiceImplBase {
             throw Status.INVALID_ARGUMENT.withDescription("request must not be null").asRuntimeException();
         }
 
-        responseObserver.onNext(GrpcMapper.toProto(eventService.update(request.getEventId(), GrpcMapper.toProto(request.getRequest()))));
+        responseObserver.onNext(GrpcMapper.toProto(eventService.update(request.getEventId(), GrpcMapper.toEventRequest(request.getRequest()))));
+        responseObserver.onCompleted();
     }
 
     @Override

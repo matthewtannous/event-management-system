@@ -2,13 +2,11 @@ syntax = "proto3";
 
 package event.v1;
 
+import "common.proto";
+
 option java_multiple_files = true;
 option java_package = "com.mat.application.grpc.v1";
 option java_outer_classname = "EventProto";
-
-// Null message for empty requests and responses
-message Null {}
-
 
 service EventService {
   // Get all events (takes an empty message)
@@ -33,6 +31,21 @@ service EventService {
   rpc GetEventsWithUserOrganizing (GetEventsWithUserRequest) returns (EventList);
 }
 
+message Event {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  DateTime fromTime = 4;
+  DateTime toTime = 5;
+  double ticketPrice = 6;
+  string location = 7;
+  int32 capacity = 8;
+  optional int32 registered = 9;
+}
+
+message EventList {
+  repeated Event events = 1;
+}
 
 message GetEventRequest {
   int64 event_id = 1;
@@ -60,39 +73,4 @@ message DeleteEventRequest {
 
 message GetEventsWithUserRequest {
   int64 user_id = 1;
-}
-
-message Event {
-  int64 id = 1;
-  string name = 2;
-  string description = 3;
-  DateTime fromTime = 4;
-  DateTime toTime = 5;
-  double ticketPrice = 6;
-  string location = 7;
-  int32 capacity = 8;
-  optional int32 registered = 9;
-}
-
-message EventList {
-  repeated Event events = 1;
-}
-
-message DateTime {
-  int32 year = 1;
-
-  // Must be from 1 to 12
-  int32 month = 2;
-
-  // Day of month. Must be from 1 to 31 and valid for the year and month
-  int32 day = 3;
-
-  // Hour of day in 24 hour format. Should be from 0 to 23
-  int32 hour = 4;
-
-  // Minute of hour. Must be from 0 to 59
-  int32 minute = 5;
-
-  // Must be from 0 to 59
-  optional int32 seconds = 6;
 }
