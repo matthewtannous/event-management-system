@@ -74,6 +74,9 @@
                   visible="false"
                   managed="false"/>
 
+            <Label text="Announcements"/>
+            <Label fx:id="liveStatusLabel"/>
+
         </VBox>
 
     </center>
