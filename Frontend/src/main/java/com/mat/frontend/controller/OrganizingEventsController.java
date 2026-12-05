@@ -2,6 +2,7 @@ package com.mat.frontend.controller;
 
 import com.mat.frontend.SceneManager;
 import com.mat.frontend.api.ApiClient;
+import com.mat.frontend.api.GrpcClient;
 import com.mat.frontend.api.dto.EventResponse;
 import com.mat.frontend.session.SceneData;
 import com.mat.frontend.session.Session;
@@ -114,7 +115,9 @@ public class OrganizingEventsController extends BaseController {
         Task<List<EventResponse>> task = new Task<List<EventResponse>>() {
             @Override
             protected List<EventResponse> call() throws Exception {
-                return ApiClient.getEventsWithUserOrganizing(Session.getCurrentUser().id());
+//                return ApiClient.getEventsWithUserOrganizing(Session.getCurrentUser().id());
+                return GrpcClient.getEventsWithUserOrganizing(Session.getCurrentUser().id());
+
             }
         };
 

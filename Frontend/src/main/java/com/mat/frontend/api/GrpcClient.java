@@ -7,9 +7,9 @@ import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.grpc.netty.NettyChannelBuilder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-
 
 public final class GrpcClient {
     public static final String HOST = System.getProperty("grpc.host", "localhost");
@@ -29,7 +29,7 @@ public final class GrpcClient {
     public static List<EventResponse> getEvents() {
         return call(() -> EventServiceGrpc.newBlockingStub(channel)
                 .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
-                .getEvents(EventsRequest.getDefaultInstance())
+                .getEvents(Null.getDefaultInstance())
                 .getEventsList()
                 .stream()
                 .map(GrpcMapper::toEventResponse).toList());
@@ -41,6 +41,47 @@ public final class GrpcClient {
                 .getEvent(GetEventRequest.newBuilder().setEventId(id).build()));
 
         return GrpcMapper.toEventResponse(e);
+    }
+
+    public static EventResponse createEvent(String name, String description, LocalDateTime fromTime, LocalDateTime toTime, Double ticketPrice, String location, Integer capacity, Integer registered) {
+        Event e = call(() -> EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .createEvent(GrpcMapper.toSetEventRequest(name, description, fromTime, toTime, ticketPrice, location, capacity, registered)));
+
+        return GrpcMapper.toEventResponse(e);
+    }
+
+    public static EventResponse updateEvent(Long id, String name, String description, LocalDateTime fromTime, LocalDateTime toTime, Double ticketPrice, String location, Integer capacity, Integer registered) {
+        Event e = call(() -> EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .updateEvent(GrpcMapper.toUpdateEventRequest(id, name, description, fromTime, toTime, ticketPrice, location, capacity, registered)));
+
+        return GrpcMapper.toEventResponse(e);
+    }
+
+    public static void deleteEvent(Long id) {
+        EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .deleteEvent(DeleteEventRequest.newBuilder().setEventId(id).build());
+    }
+
+    // Other for Events (get users)
+    public static List<EventResponse> getEventsWithUserParticipating(Long userId) {
+        return call(() -> EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getEventsWithUserParticipating(GetEventsWithUserRequest.newBuilder().setUserId(userId).build())
+                .getEventsList()
+                .stream()
+                .map(GrpcMapper::toEventResponse).toList());
+    }
+
+    public static List<EventResponse> getEventsWithUserOrganizing(Long userId) {
+        return call(() -> EventServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getEventsWithUserOrganizing(GetEventsWithUserRequest.newBuilder().setUserId(userId).build())
+                .getEventsList()
+                .stream()
+                .map(GrpcMapper::toEventResponse).toList());
     }
 
     /* Helpers */
@@ -71,5 +112,4 @@ public final class GrpcClient {
             default -> new ApiException(500, "gRPC error: " + description);
         };
     }
-
 }

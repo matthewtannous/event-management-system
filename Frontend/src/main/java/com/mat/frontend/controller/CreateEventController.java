@@ -1,6 +1,7 @@
 package com.mat.frontend.controller;
 
 import com.mat.frontend.api.ApiClient;
+import com.mat.frontend.api.GrpcClient;
 import com.mat.frontend.api.dto.EventResponse;
 import com.mat.frontend.session.Session;
 import javafx.concurrent.Task;
@@ -15,7 +16,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-public class CreateEventController extends BaseController{
+public class CreateEventController extends BaseController {
     @FXML
     private TextField nameField;
 
@@ -88,7 +89,8 @@ public class CreateEventController extends BaseController{
         Task<EventResponse> task = new Task<EventResponse>() {
             @Override
             protected EventResponse call() throws Exception {
-                return ApiClient.createEvent(name, description, fromTime, toTime, Double.parseDouble(ticketPrice), location, Integer.parseInt(capacity), 0);
+                // return ApiClient.createEvent(name, description, fromTime, toTime, Double.parseDouble(ticketPrice), location, Integer.parseInt(capacity), 0);
+                return GrpcClient.createEvent(name, description, fromTime, toTime, Double.parseDouble(ticketPrice), location, Integer.parseInt(capacity), 0);
             }
         };
 
