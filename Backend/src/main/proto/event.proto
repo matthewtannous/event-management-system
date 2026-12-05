@@ -6,15 +6,33 @@ option java_multiple_files = true;
 option java_package = "com.mat.application.grpc.v1";
 option java_outer_classname = "EventProto";
 
+// Null message for empty requests and responses
+message Null {}
+
+
 service EventService {
   // Get all events (takes an empty message)
-  rpc GetEvents (EventsRequest) returns (EventList); // TODO: MAKE STREAMM ??
+  rpc GetEvents (Null) returns (EventList); // TODO: MAKE STREAMM ??
 
   // Get one event
   rpc GetEvent (GetEventRequest) returns (Event);
+
+  // Create an event
+  rpc CreateEvent (SetEventRequest) returns (Event);
+
+  // Update an event
+  rpc UpdateEvent (UpdateEventRequest) returns (Event);
+
+  // Delete an event
+  rpc DeleteEvent (DeleteEventRequest) returns (Null);
+
+  // Get all events with user participating
+  rpc GetEventsWithUserParticipating (GetEventsWithUserRequest) returns (EventList);
+
+  // Get all events with user organizing
+  rpc GetEventsWithUserOrganizing (GetEventsWithUserRequest) returns (EventList);
 }
 
-message EventsRequest {}
 
 message GetEventRequest {
   int64 event_id = 1;
@@ -29,6 +47,19 @@ message SetEventRequest {
   string location = 6;
   int32 capacity = 7;
   optional int32 registered = 8;
+}
+
+message UpdateEventRequest {
+  int64 event_id = 1;
+  SetEventRequest request = 2;
+}
+
+message DeleteEventRequest {
+  int64 event_id = 1;
+}
+
+message GetEventsWithUserRequest {
+  int64 user_id = 1;
 }
 
 message Event {
