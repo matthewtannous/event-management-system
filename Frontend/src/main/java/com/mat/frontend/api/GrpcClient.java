@@ -1,6 +1,8 @@
 package com.mat.frontend.api;
 
 import com.mat.application.grpc.v1.*;
+import com.mat.frontend.api.dto.AnnouncementResponse;
+import com.mat.frontend.api.dto.AnnouncementResponseDetailed;
 import com.mat.frontend.api.dto.EventResponse;
 import io.grpc.ManagedChannel;
 import io.grpc.Status;
@@ -82,6 +84,57 @@ public final class GrpcClient {
                 .getEventsList()
                 .stream()
                 .map(GrpcMapper::toEventResponse).toList());
+    }
+
+    /* Announcements */
+    public static List<AnnouncementResponse> getAnnouncements() {
+        return call(() -> AnnouncementServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getAnnouncements(Null.getDefaultInstance())
+                .getAnnouncementsList()
+                .stream()
+                .map(GrpcMapper::toAnnouncementResponse)
+                .toList());
+    }
+
+    public static AnnouncementResponse getAnnouncement(Long id) {
+        Announcement announcement = call(() -> AnnouncementServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getAnnouncement(GetAnnouncementRequest.newBuilder().setAnnouncementId(id).build()));
+
+        return GrpcMapper.toAnnouncementResponse(announcement);
+    }
+
+    public static AnnouncementResponse createAnnouncement(String message, boolean isPublic, Long userId, Long eventId) {
+        Announcement announcement = call(() -> AnnouncementServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .createAnnouncement(GrpcMapper.toSetAnnouncementRequest(message, isPublic, userId, eventId)));
+
+        return GrpcMapper.toAnnouncementResponse(announcement);
+    }
+
+    public static AnnouncementResponse updateAnnouncement(Long id, String message, boolean isPublic, Long userId, Long eventId) {
+        Announcement announcement = call(() -> AnnouncementServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .updateAnnouncement(GrpcMapper.toUpdateAnnouncementRequest(id, message, isPublic, userId, eventId)));
+
+        return GrpcMapper.toAnnouncementResponse(announcement);
+    }
+
+    public static void deleteAnnouncement(Long id) {
+        AnnouncementServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .deleteAnnouncement(DeleteAnnouncementRequest.newBuilder().setAnnouncementId(id).build());
+    }
+
+    public static List<AnnouncementResponseDetailed> getAnnouncementsForEvent(Long eventId, boolean onlyPublic) {
+        return call(() -> AnnouncementServiceGrpc.newBlockingStub(channel)
+                .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
+                .getAnnouncementsByEvent(GetAnnouncementsByEventRequest.newBuilder().setEventId(eventId).setIsPublic(onlyPublic).build())
+                .getAnnouncementsList()
+                .stream()
+                .map(GrpcMapper::toAnnouncementDetailedResponse)
+                .toList());
     }
 
     /* Helpers */

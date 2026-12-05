@@ -1,6 +1,7 @@
 package com.mat.frontend.controller;
 
 import com.mat.frontend.api.ApiClient;
+import com.mat.frontend.api.GrpcClient;
 import com.mat.frontend.api.dto.AnnouncementResponse;
 import com.mat.frontend.api.dto.EventResponse;
 import com.mat.frontend.session.SceneData;
@@ -43,7 +44,8 @@ public class CreateAnnouncementController extends BaseController {
         Task<AnnouncementResponse> task = new Task<AnnouncementResponse>() {
             @Override
             protected AnnouncementResponse call() throws Exception {
-                return ApiClient.createAnnouncement(message, isPublic, Session.getCurrentUser().id(), ((EventResponse) SceneData.getData()).id());
+//                return ApiClient.createAnnouncement(message, isPublic, Session.getCurrentUser().id(), ((EventResponse) SceneData.getData()).id());
+                return GrpcClient.createAnnouncement(message, isPublic, Session.getCurrentUser().id(), ((EventResponse) SceneData.getData()).id());
             }
         };
 

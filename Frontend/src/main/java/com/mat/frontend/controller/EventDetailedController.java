@@ -2,6 +2,7 @@ package com.mat.frontend.controller;
 
 import com.mat.frontend.SceneManager;
 import com.mat.frontend.api.ApiClient;
+import com.mat.frontend.api.GrpcClient;
 import com.mat.frontend.api.dto.AnnouncementResponseDetailed;
 import com.mat.frontend.api.dto.EventResponse;
 import com.mat.frontend.api.dto.ParticipantResponse;
@@ -128,7 +129,8 @@ public class EventDetailedController extends BaseController {
 
     @FXML
     public void fillAnnouncements(Long eventId, boolean onlyPublic) {
-        List<AnnouncementResponseDetailed> announcements = ApiClient.getAnnouncementsForEvent(eventId, onlyPublic);
+//        List<AnnouncementResponseDetailed> announcements = ApiClient.getAnnouncementsForEvent(eventId, onlyPublic);
+        List<AnnouncementResponseDetailed> announcements = GrpcClient.getAnnouncementsForEvent(eventId, onlyPublic);
         if (announcements.isEmpty()) {
             announcementsContainer.setVisible(false);
             announcementsContainer.setManaged(false);

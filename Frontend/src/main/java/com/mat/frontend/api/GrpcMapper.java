@@ -1,16 +1,15 @@
 package com.mat.frontend.api;
 
-import com.mat.application.grpc.v1.DateTime;
-import com.mat.application.grpc.v1.Event;
-import com.mat.application.grpc.v1.SetEventRequest;
-import com.mat.application.grpc.v1.UpdateEventRequest;
+import com.mat.application.grpc.v1.*;
+import com.mat.frontend.api.dto.AnnouncementResponse;
+import com.mat.frontend.api.dto.AnnouncementResponseDetailed;
 import com.mat.frontend.api.dto.EventResponse;
 
 import java.time.LocalDateTime;
 
 public class GrpcMapper {
 
-    /* From proto */
+    /* Events */
     public static EventResponse toEventResponse(Event event) {
         return new EventResponse(
                 event.getId(),
@@ -22,17 +21,6 @@ public class GrpcMapper {
                 event.getLocation(),
                 event.getCapacity(),
                 event.getRegistered()
-        );
-    }
-
-    public static LocalDateTime toLocalDateTime(DateTime dateTime) {
-        return LocalDateTime.of(
-                dateTime.getYear(),
-                dateTime.getMonth(),
-                dateTime.getDay(),
-                dateTime.getHour(),
-                dateTime.getMinute(),
-                dateTime.hasSeconds() ? dateTime.getSeconds() : 0
         );
     }
 
@@ -56,7 +44,17 @@ public class GrpcMapper {
                 .build();
     }
 
-    /* To proto */
+    public static LocalDateTime toLocalDateTime(DateTime dateTime) {
+        return LocalDateTime.of(
+                dateTime.getYear(),
+                dateTime.getMonth(),
+                dateTime.getDay(),
+                dateTime.getHour(),
+                dateTime.getMinute(),
+                dateTime.hasSeconds() ? dateTime.getSeconds() : 0
+        );
+    }
+
     public static DateTime toProto(LocalDateTime localDateTime) {
         return DateTime.newBuilder()
                 .setYear(localDateTime.getYear())
@@ -66,5 +64,45 @@ public class GrpcMapper {
                 .setMinute(localDateTime.getMinute())
                 .setSeconds(localDateTime.getSecond())
                 .build();
+    }
+
+    /* Announcements */
+    public static AnnouncementResponse toAnnouncementResponse(Announcement announcement) {
+        return new AnnouncementResponse(
+                announcement.getId(),
+                announcement.getMessage(),
+                announcement.getIsPublic(),
+                announcement.getUserId(),
+                announcement.getEventId(),
+                toLocalDateTime(announcement.getCreatedAt())
+        );
+    }
+
+    public static SetAnnouncementRequest toSetAnnouncementRequest(String message, boolean isPublic, Long userId, Long eventId) {
+        return SetAnnouncementRequest.newBuilder()
+                .setMessage(message)
+                .setIsPublic(isPublic)
+                .setUserId(userId)
+                .setEventId(eventId)
+                .build();
+    }
+
+    public static UpdateAnnouncementRequest toUpdateAnnouncementRequest(Long id, String message, boolean isPublic, Long userId, Long eventId) {
+        return UpdateAnnouncementRequest.newBuilder()
+                .setAnnouncementId(id)
+                .setRequest(toSetAnnouncementRequest(message, isPublic, userId, eventId))
+                .build();
+    }
+
+    public static AnnouncementResponseDetailed toAnnouncementDetailedResponse(AnnouncementDetailed announcement) {
+        return new AnnouncementResponseDetailed(
+                announcement.getId(),
+                announcement.getMessage(),
+                announcement.getIsPublic(),
+                announcement.getUserId(),
+                announcement.getEventId(),
+                toLocalDateTime(announcement.getCreatedAt()),
+                announcement.getUsername()
+        );
     }
 }
