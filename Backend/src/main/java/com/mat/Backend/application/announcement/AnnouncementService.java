@@ -6,6 +6,7 @@ import com.mat.Backend.application.exception.ResourceNotFoundException;
 import com.mat.Backend.application.user.User;
 import com.mat.Backend.application.user.UserRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,11 +18,15 @@ public class AnnouncementService {
     private final EventRepository eventRepository;
     private final AnnouncementMapper mapper;
 
-    public AnnouncementService(AnnouncementRepository repository, UserRepository userRepository, EventRepository eventRepository, AnnouncementMapper mapper) {
+    // For gRPC streams
+    private final ApplicationEventPublisher eventPublisher;
+
+    public AnnouncementService(AnnouncementRepository repository, UserRepository userRepository, EventRepository eventRepository, AnnouncementMapper mapper, ApplicationEventPublisher eventPublisher) {
         this.repository = repository;
         this.userRepository = userRepository;
         this.eventRepository = eventRepository;
         this.mapper = mapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -30,7 +35,12 @@ public class AnnouncementService {
         Event event = eventRepository.findById(request.eventId()).orElseThrow(() -> new ResourceNotFoundException("Event not found"));
 
         Announcement announcement = mapper.toEntity(request, user, event);
-        return mapper.toResponse(repository.save(announcement));
+        AnnouncementResponse response = mapper.toResponse(repository.save(announcement));
+
+        // Publish event
+        eventPublisher.publishEvent(new AnnouncementChangedEvent(AnnouncementChangedEvent.Type.CREATED, response));
+
+        return response;
     }
 
     @Transactional
@@ -52,13 +62,23 @@ public class AnnouncementService {
         mapper.updateEntity(announcement, request, user, event);
         Announcement updatedAnnouncement = repository.save(announcement);
 
-        return mapper.toResponse(updatedAnnouncement);
+        AnnouncementResponse response = mapper.toResponse(updatedAnnouncement);
+
+        // Publish event
+        eventPublisher.publishEvent(new AnnouncementChangedEvent(AnnouncementChangedEvent.Type.UPDATED, response));
+
+        return response;
     }
 
     @Transactional
     public void delete(Long id) {
         Announcement announcement = findEntity(id);
+        AnnouncementResponse response = mapper.toResponse(announcement);
+
         repository.delete(announcement);
+
+        // Publish event
+        eventPublisher.publishEvent(new AnnouncementChangedEvent(AnnouncementChangedEvent.Type.DELETED, response));
     }
 
     private Announcement findEntity(Long id) {
@@ -71,7 +91,6 @@ public class AnnouncementService {
         if (onlyPublic) {
             // Only return public announcements for event
             List<Announcement> ann = repository.findByEventIdAndIsPublicOrderByCreatedAtDesc(eventId, true);
-//            System.out.println("USERNAMEEEEE: " + ann.get(0).getUser().getUsername());
 
             return repository.findByEventIdAndIsPublicOrderByCreatedAtDesc(eventId, true).stream().map(mapper::toResponseDetailed).toList();
         }

@@ -26,6 +26,9 @@ service AnnouncementService {
 
   // Get all announcements for an event (USE STREAM VERSION INSTEAD)
   rpc GetAnnouncementsByEvent (GetAnnouncementsByEventRequest) returns (AnnouncementDetailedList);
+
+  // Send an event every time an announcement is created, updated or deleted for the event
+  rpc WatchAnnouncementsForEvent (WatchAnnouncementsRequest) returns (stream AnnouncementEvent);
 }
 
 message Announcement {
@@ -78,4 +81,21 @@ message AnnouncementDetailed {
 
 message AnnouncementDetailedList {
   repeated AnnouncementDetailed announcements = 1;
+}
+
+message WatchAnnouncementsRequest {
+  optional int64 event_id = 1;
+  bool only_public = 2;
+}
+
+message AnnouncementEvent {
+  enum Type {
+    TYPE_UNSPECIFIED = 0;
+    CREATED = 1;
+    UPDATED = 2;
+    DELETED = 3;
+  }
+  Type type = 1;
+  Announcement announcement = 2;
+  DateTime occurred_at = 3; // Not relevant when creating an event since it will be equal to created_at
 }

@@ -12,6 +12,7 @@ import io.grpc.netty.NettyChannelBuilder;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 public final class GrpcClient {
     public static final String HOST = System.getProperty("grpc.host", "localhost");
@@ -165,4 +166,31 @@ public final class GrpcClient {
             default -> new ApiException(500, "gRPC error: " + description);
         };
     }
-}
+
+    /* Server streaming */
+
+    /**
+     * A live stream that can be stopped.
+     */
+    @FunctionalInterface
+    public interface Subscription extends AutoCloseable {
+        @Override
+        void close();
+    }
+
+    /**
+     * Closes the connection; call when the application exits.
+     */
+    public static void shutdown() {
+        channel.shutdownNow();
+    }
+
+    public static Subscription watchAnnouncementsForEvent(
+            Long eventId,
+            boolean onlyPublic,
+            Consumer<Announcement> onChange,
+            Consumer<ApiException> onError) {
+        WatchAnnouncementsRequest.Builder request = WatchAnnouncementsRequest.newBuilder();
+
+
+    }

@@ -4,15 +4,18 @@ import com.mat.Backend.application.grpc.GrpcMapper;
 import com.mat.application.grpc.v1.*;
 import com.mat.application.grpc.v1.Announcement;
 import io.grpc.Status;
+import io.grpc.stub.ServerCallStreamObserver;
 import io.grpc.stub.StreamObserver;
 import org.springframework.grpc.server.service.GrpcService;
 
 @GrpcService
 public class AnnouncementGrpcService extends AnnouncementServiceGrpc.AnnouncementServiceImplBase {
     private final AnnouncementService announcementService;
+    private final AnnouncementEventBroadcaster broadcaster;
 
-    public AnnouncementGrpcService(AnnouncementService announcementService) {
+    public AnnouncementGrpcService(AnnouncementService announcementService, AnnouncementEventBroadcaster broadcaster) {
         this.announcementService = announcementService;
+        this.broadcaster = broadcaster;
     }
 
     @Override
@@ -73,5 +76,11 @@ public class AnnouncementGrpcService extends AnnouncementServiceGrpc.Announcemen
         announcementService.findAllByEventId(request.getEventId(), request.getIsPublic()).forEach(announcement -> list.addAnnouncements(GrpcMapper.toProto(announcement)));
         responseObserver.onNext(list.build());
         responseObserver.onCompleted();
+    }
+
+    @Override
+    public void watchAnnouncementsForEvent(WatchAnnouncementsRequest request, StreamObserver<AnnouncementEvent> responseObserver) {
+        Long eventId = request.hasEventId() ? request.getEventId() : null;
+        broadcaster.subscribe((ServerCallStreamObserver<AnnouncementEvent>) responseObserver, eventId, request.getOnlyPublic());
     }
 }

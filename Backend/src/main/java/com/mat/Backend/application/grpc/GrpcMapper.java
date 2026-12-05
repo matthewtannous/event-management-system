@@ -1,5 +1,6 @@
 package com.mat.Backend.application.grpc;
 
+import com.mat.Backend.application.announcement.AnnouncementChangedEvent;
 import com.mat.Backend.application.announcement.AnnouncementRequest;
 import com.mat.Backend.application.announcement.AnnouncementResponse;
 import com.mat.Backend.application.announcement.AnnouncementResponseDetailed;
@@ -105,6 +106,14 @@ public class GrpcMapper {
                 .setEventId(announcement.eventId())
                 .setCreatedAt(toProto(announcement.createdAt()))
                 .setUsername(announcement.username())
+                .build();
+    }
+
+    public static AnnouncementEvent toProto(AnnouncementChangedEvent e) {
+        return AnnouncementEvent.newBuilder()
+                .setType(AnnouncementEvent.Type.valueOf(e.type().name()))
+                .setAnnouncement(toProto(e.announcement()))
+                .setOccurredAt(toProto(e.occurredAt()))
                 .build();
     }
 }
