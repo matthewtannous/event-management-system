@@ -1,13 +1,16 @@
 package com.mat.frontend.api;
 
 import com.mat.application.grpc.v1.*;
+import com.mat.frontend.api.dto.AnnouncementChange;
 import com.mat.frontend.api.dto.AnnouncementResponse;
 import com.mat.frontend.api.dto.AnnouncementResponseDetailed;
 import com.mat.frontend.api.dto.EventResponse;
+import io.grpc.Context;
 import io.grpc.ManagedChannel;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.grpc.netty.NettyChannelBuilder;
+import io.grpc.stub.StreamObserver;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -188,9 +191,47 @@ public final class GrpcClient {
     public static Subscription watchAnnouncementsForEvent(
             Long eventId,
             boolean onlyPublic,
-            Consumer<Announcement> onChange,
-            Consumer<ApiException> onError) {
+            Consumer<AnnouncementChange> onChange,
+            Consumer<ApiException> onError
+    ) {
+
         WatchAnnouncementsRequest.Builder request = WatchAnnouncementsRequest.newBuilder();
+        if (eventId != null) {
+            request.setEventId(eventId);
+        }
 
+        request.setOnlyPublic(onlyPublic);
 
+        // Running the call inside a cancellable context lets us cancel it later from any thread.
+        Context.CancellableContext context = Context.current().withCancellation();
+
+        context.run(
+                () -> AnnouncementServiceGrpc
+                        .newStub(channel)
+                        .watchAnnouncementsForEvent(
+                                request.build(),
+                                new StreamObserver<AnnouncementEvent>() {
+                                    @Override
+                                    public void onNext(AnnouncementEvent annoucementEvent) {
+                                        onChange.accept(new AnnouncementChange(
+                                                annoucementEvent.getType().name(),
+                                                GrpcMapper.toAnnouncementResponse(annoucementEvent.getAnnouncement()),
+                                                GrpcMapper.toLocalDateTime(annoucementEvent.getOccurredAt())
+                                        ));
+                                    }
+
+                                    @Override
+                                    public void onError(Throwable t) {
+                                        if (!context.isCancelled()) {
+                                            onError.accept(toApiException(t));
+                                        }
+                                    }
+
+                                    @Override
+                                    public void onCompleted() {
+                                    }
+                                }));
+
+        return () -> context.cancel(null);
     }
+}
