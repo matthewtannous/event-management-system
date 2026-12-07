@@ -1,5 +1,6 @@
 package com.mat.frontend;
 
+import com.mat.frontend.api.GrpcClient;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -12,5 +13,10 @@ public class HelloApplication extends Application {
         SceneManager.switchScene("login.fxml");
         stage.setTitle("Event Manager");
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        GrpcClient.shutdown();
     }
 }
