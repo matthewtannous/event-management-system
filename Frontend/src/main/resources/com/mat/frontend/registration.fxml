@@ -4,7 +4,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.mat.frontend.controller.RegistrationController">
+      fx:controller="com.mat.frontend.controller.RegistrationController"
+      stylesheets="@auth.css">
+
     <Label text="Registration Form"/>
 
     <TextField fx:id="usernameField"

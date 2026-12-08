@@ -1,0 +1,45 @@
+
+/* =================================
+   EVENTS NAVIGATOR
+   ================================= */
+
+/* Event navigation buttons */
+
+VBox > Button {
+    -fx-pref-width: 220px;
+    -fx-pref-height: 45px;
+    -fx-font-size: 14px;
+    -fx-background-color: #2563eb;
+    -fx-background-radius: 10px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+VBox > Button:hover {
+    -fx-background-color: #1d4ed8;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.2), 8, 0, 0, 2);
+}
+
+VBox > Button:pressed {
+    -fx-background-color: #1e40af;
+}
+
+/* Create event button */
+
+VBox > Button[text="Create event"] {
+    -fx-background-color: #16a34a;
+    -fx-pref-width: 220px;
+}
+
+VBox > Button[text="Create event"]:hover {
+    -fx-background-color: #15803d;
+}
+
+/* Information label */
+
+VBox > Label {
+    -fx-text-fill: #667085;
+    -fx-font-size: 13px;
+    -fx-padding: 10px;
+}

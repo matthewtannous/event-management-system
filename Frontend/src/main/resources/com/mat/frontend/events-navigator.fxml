@@ -6,7 +6,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.mat.frontend.controller.EventsNavigatorController">
+            fx:controller="com.mat.frontend.controller.EventsNavigatorController"
+            stylesheets="@main.css, @events.css">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>

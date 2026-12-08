@@ -1,0 +1,112 @@
+.root {
+    -fx-background-color: #f4f7fc;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-padding: 35px;
+}
+
+
+/* Form container */
+VBox {
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-padding: 35px 45px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 18, 0, 0, 5);
+}
+
+Label {
+    -fx-text-fill: #344054;
+    -fx-font-size: 14px;
+}
+
+VBox > Label:first-child {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2563eb;
+    -fx-padding: 0 0 10px 0;
+}
+
+/* Text Fields */
+TextField,
+PasswordField {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 42px;
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d0d5dd;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #344054;
+    -fx-prompt-text-fill: #98a2b3;
+}
+
+TextField:focused,
+PasswordField:focused {
+    -fx-border-color: #2563eb;
+    -fx-border-width: 1.5px;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.12), 6, 0, 0, 0);
+}
+
+/* Buttons */
+Button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-min-width: 75px;
+}
+
+Button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+Button:pressed {
+    -fx-background-color: #1e40af;
+}
+
+Button[text="Clear"] {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #374151;
+}
+
+Button[text="Clear"]:hover {
+    -fx-background-color: #d1d5db;
+}
+
+Button[text="Register"],
+Button[text="Login"] {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+Button[text="Register"]:hover,
+Button[text="Login"]:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Button container */
+
+HBox {
+    -fx-alignment: center;
+    -fx-spacing: 12px;
+    -fx-padding: 8px 0 0 0;
+}
+
+/* Message label */
+
+#messageLabel {
+    -fx-font-size: 12px;
+    -fx-text-fill: #dc2626;
+    -fx-wrap-text: true;
+    -fx-max-width: 280px;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
