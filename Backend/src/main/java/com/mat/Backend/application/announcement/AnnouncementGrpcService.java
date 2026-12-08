@@ -73,7 +73,7 @@ public class AnnouncementGrpcService extends AnnouncementServiceGrpc.Announcemen
             throw Status.INVALID_ARGUMENT.withDescription("event_id must be positive").asRuntimeException();
         }
         AnnouncementDetailedList.Builder list = AnnouncementDetailedList.newBuilder();
-        announcementService.findAllByEventId(request.getEventId(), request.getIsPublic()).forEach(announcement -> list.addAnnouncements(GrpcMapper.toProto(announcement)));
+        announcementService.findAllByEventId(request.getEventId(), request.getOnlyPublic()).forEach(announcement -> list.addAnnouncements(GrpcMapper.toProto(announcement)));
         responseObserver.onNext(list.build());
         responseObserver.onCompleted();
     }
