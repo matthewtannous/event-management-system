@@ -134,7 +134,7 @@ public final class GrpcClient {
     public static List<AnnouncementResponseDetailed> getAnnouncementsForEvent(Long eventId, boolean onlyPublic) {
         return call(() -> AnnouncementServiceGrpc.newBlockingStub(channel)
                 .withDeadlineAfter(DEADLINE_SECONDS, TimeUnit.SECONDS)
-                .getAnnouncementsByEvent(GetAnnouncementsByEventRequest.newBuilder().setEventId(eventId).setIsPublic(onlyPublic).build())
+                .getAnnouncementsByEvent(GetAnnouncementsByEventRequest.newBuilder().setEventId(eventId).setOnlyPublic(onlyPublic).build())
                 .getAnnouncementsList()
                 .stream()
                 .map(GrpcMapper::toAnnouncementDetailedResponse)
