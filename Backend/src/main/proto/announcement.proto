@@ -1,3 +1,7 @@
+/*
+Handles CRUD operations for announcements and allows streaming announcements to users
+*/
+
 syntax = "proto3";
 
 package announcement.v1;
@@ -8,8 +12,9 @@ option java_multiple_files = true;
 option java_package = "com.mat.application.grpc.v1";
 option java_outer_classname = "AnnouncementProto";
 
+// Equivalent of AnnouncementController
 service AnnouncementService {
-  // Get all announcements (takes an empty message)
+  // Get all announcements
   rpc GetAnnouncements (Null) returns (AnnouncementList);
 
   // Get one announcement
@@ -24,13 +29,14 @@ service AnnouncementService {
   // Delete an announcement
   rpc DeleteAnnouncement (DeleteAnnouncementRequest) returns (Null);
 
-  // Get all announcements for an event (USE STREAM VERSION INSTEAD)
+  // Get all announcements for an event
   rpc GetAnnouncementsByEvent (GetAnnouncementsByEventRequest) returns (AnnouncementDetailedList);
 
   // Send an event every time an announcement is created, updated or deleted for the event
   rpc WatchAnnouncementsForEvent (WatchAnnouncementsRequest) returns (stream AnnouncementEvent);
 }
 
+// Announcement response returned by the server
 message Announcement {
   int64 id = 1;
   string message = 2;
@@ -40,14 +46,17 @@ message Announcement {
   DateTime created_at = 6;
 }
 
+// List of announcements
 message AnnouncementList {
   repeated Announcement announcements = 1;
 }
 
+// Request to get an announcement by id
 message GetAnnouncementRequest {
   int64 announcement_id = 1;
 }
 
+// Request to create an announcement
 message SetAnnouncementRequest {
   string message = 1;
   bool is_public = 2;
@@ -55,20 +64,24 @@ message SetAnnouncementRequest {
   int64 event_id = 4;
 }
 
+// Request to update an announcement
 message UpdateAnnouncementRequest {
-  int64 announcement_id = 1;
-  SetAnnouncementRequest request = 2;
+  int64 announcement_id = 1; // id of the announcement to be updated
+  SetAnnouncementRequest request = 2; // Data to update event with
 }
 
+// Request to delete an announcement
 message DeleteAnnouncementRequest {
   int64 announcement_id = 1;
 }
 
+// Request to get all announcements for an event
 message GetAnnouncementsByEventRequest {
-  int64 event_id = 1;
-  bool only_public = 2;
+  int64 event_id = 1; // Event id
+  bool only_public = 2; // If only_public is true, only get announcements marked as public. If false, get all announcements
 }
 
+// Detailed announcement response returned by the server. Contains the username of the announcement's creator
 message AnnouncementDetailed {
   int64 id = 1;
   string message = 2;
@@ -79,15 +92,18 @@ message AnnouncementDetailed {
   string username = 7;
 }
 
+// List of detailed announcements
 message AnnouncementDetailedList {
   repeated AnnouncementDetailed announcements = 1;
 }
 
+// Keep receiving announcements for an event
 message WatchAnnouncementsRequest {
-  optional int64 event_id = 1;
-  bool only_public = 2;
+  optional int64 event_id = 1; // Event id
+  bool only_public = 2; // If only_public is true, only receive announcements marked as public. If false, get all announcements
 }
 
+// Returned when an announcement for an event the user is subscribed to is created, updated, or deleted
 message AnnouncementEvent {
   enum Type {
     TYPE_UNSPECIFIED = 0;

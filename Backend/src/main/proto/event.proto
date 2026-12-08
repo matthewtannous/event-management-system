@@ -1,3 +1,7 @@
+/*
+Handles CRUD operations for events
+*/
+
 syntax = "proto3";
 
 package event.v1;
@@ -8,20 +12,21 @@ option java_multiple_files = true;
 option java_package = "com.mat.application.grpc.v1";
 option java_outer_classname = "EventProto";
 
+// Equivalent of EventController
 service EventService {
-  // Get all events (takes an empty message)
+  // Get all events
   rpc GetEvents (Null) returns (EventList); // TODO: MAKE STREAMM ??
 
-  // Get one event
+  // Get one event by id
   rpc GetEvent (GetEventRequest) returns (Event);
 
   // Create an event
   rpc CreateEvent (SetEventRequest) returns (Event);
 
-  // Update an event
+  // Update an event by id
   rpc UpdateEvent (UpdateEventRequest) returns (Event);
 
-  // Delete an event
+  // Delete an event by id
   rpc DeleteEvent (DeleteEventRequest) returns (Null);
 
   // Get all events with user participating
@@ -31,6 +36,7 @@ service EventService {
   rpc GetEventsWithUserOrganizing (GetEventsWithUserRequest) returns (EventList);
 }
 
+// Event response returned by the server
 message Event {
   int64 id = 1;
   string name = 2;
@@ -43,14 +49,17 @@ message Event {
   optional int32 registered = 9;
 }
 
+// List of Events
 message EventList {
   repeated Event events = 1;
 }
 
+// Request to get an event by id
 message GetEventRequest {
   int64 event_id = 1;
 }
 
+// Request to create an event
 message SetEventRequest {
   string name = 1;
   string description = 2;
@@ -62,15 +71,18 @@ message SetEventRequest {
   optional int32 registered = 8;
 }
 
+// Request to update an event
 message UpdateEventRequest {
-  int64 event_id = 1;
-  SetEventRequest request = 2;
+  int64 event_id = 1; // id of the event to be updated
+  SetEventRequest request = 2; // Data to update event with
 }
 
+// Request to delete an event
 message DeleteEventRequest {
   int64 event_id = 1;
 }
 
+// Request to get all events with a user (participating or organizing depending on the rpc)
 message GetEventsWithUserRequest {
   int64 user_id = 1;
 }

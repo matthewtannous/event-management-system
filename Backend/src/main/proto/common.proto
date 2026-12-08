@@ -11,7 +11,7 @@ option java_outer_classname = "CommonProto";
 // Null message for empty requests and responses
 message Null {}
 
-// DateTime object is used for Java LocalDateTime object
+// DateTime object is used to convert to and from Java LocalDateTime objects
 message DateTime {
   int32 year = 1;
 
