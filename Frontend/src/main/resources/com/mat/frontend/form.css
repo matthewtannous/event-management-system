@@ -1,0 +1,286 @@
+.root {
+    -fx-background-color: #f4f7fc;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-padding: 20px;
+}
+
+/* ============================= */
+/* MAIN LAYOUT                   */
+/* ============================= */
+
+BorderPane {
+    -fx-background-color: #f4f7fc;
+}
+
+/* Form container */
+BorderPane > .center > VBox {
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-padding: 35px 45px;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(0, 0, 0, 0.12),
+            18, 0, 0, 5
+    );
+}
+
+/* ============================= */
+/* LABELS                        */
+/* ============================= */
+
+Label {
+    -fx-text-fill: #344054;
+    -fx-font-size: 14px;
+}
+
+BorderPane > .center > VBox > Label:first-child {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2563eb;
+    -fx-padding: 0 0 10px 0;
+}
+
+/* ============================= */
+/* TEXT FIELDS                   */
+/* ============================= */
+
+TextField,
+PasswordField {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 42px;
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d0d5dd;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #344054;
+    -fx-prompt-text-fill: #98a2b3;
+}
+
+TextField:focused,
+PasswordField:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(37, 99, 235, 0.12),
+            6, 0, 0, 0
+    );
+}
+
+/* ============================= */
+/* TEXT AREA                     */
+/* ============================= */
+
+TextArea {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 120px;
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #344054;
+    -fx-prompt-text-fill: #98a2b3;
+}
+
+TextArea .content {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 8px;
+}
+
+TextArea:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: white;
+}
+
+/* ============================= */
+/* DATE PICKER                   */
+/* ============================= */
+
+DatePicker {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 42px;
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+}
+
+DatePicker .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+DatePicker:focused {
+    -fx-border-color: #2563eb;
+}
+
+/* Calendar button */
+DatePicker .arrow-button {
+    -fx-background-color: #eff6ff;
+    -fx-background-radius: 0 8px 8px 0;
+}
+
+DatePicker .arrow-button:hover {
+    -fx-background-color: #dbeafe;
+}
+
+/* ============================= */
+/* CHECKBOX                      */
+/* ============================= */
+
+CheckBox {
+    -fx-font-size: 14px;
+    -fx-text-fill: #344054;
+    -fx-cursor: hand;
+}
+
+CheckBox .box {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+CheckBox:selected .box {
+    -fx-background-color: #2563eb;
+    -fx-border-color: #2563eb;
+}
+
+CheckBox:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ============================= */
+/* BUTTONS                       */
+/* ============================= */
+
+Button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 22px;
+    -fx-cursor: hand;
+    -fx-min-width: 75px;
+}
+
+Button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+Button:pressed {
+    -fx-background-color: #1e40af;
+}
+
+/* Logout button */
+BorderPane > .top > HBox > Button[text="Logout"] {
+    -fx-background-color: #dc2626;
+}
+
+BorderPane > .top > HBox > Button[text="Logout"]:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* Main action buttons */
+BorderPane > .center > VBox > Button {
+    -fx-min-width: 180px;
+    -fx-padding: 12px 20px;
+}
+
+/* ============================= */
+/* HBOX                          */
+/* ============================= */
+
+/* General HBox styling */
+HBox {
+    -fx-alignment: center;
+}
+
+/* Navigation bar */
+BorderPane > .top > HBox {
+    -fx-spacing: 25px;
+    -fx-padding: 15px;
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(0, 0, 0, 0.08),
+            10, 0, 0, 3
+    );
+}
+
+/* ============================= */
+/* EVENT DETAILS                 */
+/* ============================= */
+
+BorderPane > .center > VBox > HBox {
+    -fx-alignment: center-left;
+    -fx-spacing: 15px;
+    -fx-padding: 8px 12px;
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 8px;
+    -fx-min-width: 350px;
+}
+
+BorderPane > .center > VBox > HBox > Label:first-child {
+    -fx-font-weight: bold;
+    -fx-text-fill: #667085;
+    -fx-min-width: 110px;
+}
+
+BorderPane > .center > VBox > HBox > Label:last-child {
+    -fx-text-fill: #344054;
+    -fx-font-size: 14px;
+}
+
+/* ============================= */
+/* ANNOUNCEMENTS                 */
+/* ============================= */
+
+#announcementsContainer {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e4e7ec;
+    -fx-border-radius: 10px;
+    -fx-padding: 15px;
+    -fx-max-width: 450px;
+}
+
+/* ============================= */
+/* MESSAGE LABELS                */
+/* ============================= */
+
+#messageLabel,
+#informationLabel,
+#liveStatusLabel {
+    -fx-font-size: 12px;
+    -fx-text-fill: #dc2626;
+    -fx-wrap-text: true;
+    -fx-max-width: 350px;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+/* ============================= */
+/* SCROLLBAR                     */
+/* ============================= */
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
