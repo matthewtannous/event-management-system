@@ -12,6 +12,7 @@ import com.mat.frontend.session.Session;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -166,12 +167,6 @@ public class EventDetailedController extends BaseController {
                         && ((Label) node).getText().equals("Announcements"))
         );
 
-//        if (announcements.isEmpty()) { // TODO CHECKKKKK
-//            announcementsContainer.setVisible(false);
-//            announcementsContainer.setManaged(false);
-//            return;
-//        }
-
         announcementsContainer.setVisible(true);
         announcementsContainer.setManaged(true);
 
@@ -227,8 +222,8 @@ public class EventDetailedController extends BaseController {
         announcementsContainer.setManaged(true);
 
         // Add announcer
-        HBox announcerBox = new HBox();
-        announcerBox.setAlignment(Pos.CENTER);
+        HBox announcerBox = new HBox(5);
+        announcerBox.setAlignment(Pos.CENTER_LEFT);
 
         Label fromLabel = new Label("Announcement from: ");
         Label announcerLabel = new Label(announcement.username());
@@ -243,15 +238,14 @@ public class EventDetailedController extends BaseController {
 //            announcementLabel.setPrefSize(200, 400);
         announcementLabel.setWrapText(true);
 
-        VBox announcementBox = new VBox();
-        announcementBox.setAlignment(Pos.CENTER);
-        announcementBox.setSpacing(5);
+        VBox announcementBox = new VBox(3);
+        announcementBox.setAlignment(Pos.CENTER_LEFT);
+        announcementBox.setPadding(new Insets(5, 10, 5, 10));
+        announcementBox.setSpacing(2);
         announcementBox.getChildren().addAll(announcerBox, announcementLabel);
 
         // New announcements appear at the top.
-        int insertIndex = announcementsContainer.getChildren().size();
-
-        announcementsContainer.getChildren().add(insertIndex, announcementBox);
+        announcementsContainer.getChildren().add(0, announcementBox);
 
         // Limit the number of displayed announcements.
         long announcementCount = announcementsContainer.getChildren()
@@ -271,9 +265,8 @@ public class EventDetailedController extends BaseController {
 
     /**
      * Converts the streamed announcement into the detailed response
-     * used by the existing announcements UI.
-     * <p>
-     * See the note below if your response types differ.
+     * used by the announcements UI
+     *
      */
     private AnnouncementResponseDetailed convertAnnouncement(AnnouncementResponse announcement) {
         return new AnnouncementResponseDetailed(

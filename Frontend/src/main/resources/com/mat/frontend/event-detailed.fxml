@@ -20,46 +20,41 @@
     </top>
 
     <center>
-        <VBox alignment="CENTER" spacing="25">
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Name: "/>
-                <Label fx:id="nameField"/>
-            </HBox>
+        <VBox alignment="CENTER" spacing="10">
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Description: "/>
-                <Label fx:id="descriptionField"/>
-            </HBox>
+            <!-- Event information -->
+            <GridPane hgap="40" vgap="5" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT"/>
+                    <ColumnConstraints halignment="LEFT"/>
+                    <ColumnConstraints halignment="RIGHT"/>
+                    <ColumnConstraints halignment="LEFT"/>
+                </columnConstraints>
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Starts at: "/>
-                <Label fx:id="fromTimeField"/>
-            </HBox>
+                <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Ends at: "/>
-                <Label fx:id="toTimeField"/>
-            </HBox>
+                <Label text="Description:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="descriptionField" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Ticket price: "/>
-                <Label fx:id="ticketPriceField"/>
-            </HBox>
+                <Label text="Starts at:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="fromTimeField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Location: "/>
-                <Label fx:id="locationField"/>
-            </HBox>
+                <Label text="Ends at:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <Label fx:id="toTimeField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Capacity: "/>
-                <Label fx:id="capacityField"/>
-            </HBox>
+                <Label text="Ticket price:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="ticketPriceField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-            <HBox alignment="CENTER" spacing="15">
-                <Label text="Registered: "/>
-                <Label fx:id="registeredField"/>
-            </HBox>
+                <Label text="Location:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <Label fx:id="locationField" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <Label text="Capacity:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="capacityField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Registered:" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                <Label fx:id="registeredField" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+            </GridPane>
 
             <!-- <Button text="Register" onAction="#handleRegisterForEvent" fx:id="registrationButton"/> -->
             <Button fx:id="actionButton"/>
@@ -69,13 +64,24 @@
             <Label alignment="CENTER" fx:id="informationLabel"/>
 
             <!-- Announcements-->
-            <VBox fx:id="announcementsContainer"
-                  alignment="CENTER"
-                  spacing="10"
-                  visible="false"
-                  managed="false"/>
-
             <Label text="Announcements"/>
+
+            <ScrollPane
+                    fitToWidth="true"
+                    prefHeight="450"
+                    minHeight="300"
+                    maxHeight="600"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED">
+
+                <content>
+                    <VBox fx:id="announcementsContainer"
+                          alignment="TOP_CENTER"
+                          spacing="10"/>
+                </content>
+
+            </ScrollPane>
+
             <Label fx:id="liveStatusLabel"/>
 
         </VBox>
