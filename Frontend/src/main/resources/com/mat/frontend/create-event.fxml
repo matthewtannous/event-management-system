@@ -44,7 +44,7 @@
 
 
             <DatePicker fx:id="toDateField"
-                        promptText="Enter end time"
+                        promptText="Enter end date"
                         maxWidth="250"/>
 
             <TextField fx:id="toTimeField"
