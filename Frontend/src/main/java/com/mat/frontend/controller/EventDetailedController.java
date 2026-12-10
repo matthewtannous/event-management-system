@@ -269,6 +269,8 @@ public class EventDetailedController extends BaseController {
      *
      */
     private AnnouncementResponseDetailed convertAnnouncement(AnnouncementResponse announcement) {
+        String username = ApiClient.getUser(announcement.userId()).username();
+
         return new AnnouncementResponseDetailed(
                 announcement.id(),
                 announcement.message(),
@@ -276,7 +278,7 @@ public class EventDetailedController extends BaseController {
                 announcement.userId(),
                 announcement.eventId(),
                 announcement.createdAt(),
-                "USERNAMEEEEE"
+                username
         );
     }
 
